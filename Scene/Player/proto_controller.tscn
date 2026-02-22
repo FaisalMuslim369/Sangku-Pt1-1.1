@@ -1,0 +1,131 @@
+[gd_scene load_steps=14 format=3 uid="uid://bs72ogkvdd7d6"]
+
+[ext_resource type="Script" uid="uid://q6qcutqf56tk" path="res://Scripts/Player/proto_controller.gd" id="1_oj4ou"]
+[ext_resource type="Script" uid="uid://dqbgg20yysomf" path="res://Scripts/UI/user_inteface.gd" id="2_w0d3i"]
+[ext_resource type="Script" uid="uid://df5q3gkl53orp" path="res://Scripts/UI/reticle.gd" id="3_26kap"]
+[ext_resource type="Texture2D" uid="uid://bd8vssw7f6sha" path="res://Assets/UI/Stamina Bar.png" id="4_ewqvg"]
+[ext_resource type="Texture2D" uid="uid://drcq73h1k3nlg" path="res://Assets/UI/Stamina Bar2.png" id="5_ddb6u"]
+[ext_resource type="PackedScene" uid="uid://bmeiv1c8q5tey" path="res://addons/dialogue/scenes/dialogue_manager.tscn" id="6_ewqvg"]
+[ext_resource type="Texture2D" uid="uid://ceaaai6d4mp34" path="res://Assets/icons/917d292d-7da3-45cb-88ed-23bec06980ff.jpg" id="7_ddb6u"]
+[ext_resource type="PackedScene" uid="uid://dnrcj1mhyy4b3" path="res://addons/dialogue/scenes/dialogue.tscn" id="8_fg0f3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iof21"]
+albedo_color = Color(0.91806, 0.575202, 0.222449, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2uji"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ucva2"]
+material = SubResource("StandardMaterial3D_g2uji")
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iof21"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="Resource" id="Resource_1b23d"]
+metadata/__load_path__ = "res://icon.svg"
+
+[node name="ProtoController" type="CharacterBody3D"]
+script = ExtResource("1_oj4ou")
+can_sprint = true
+input_jump = "jump"
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = SubResource("StandardMaterial3D_iof21")
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_ucva2")
+
+[node name="Collider" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_iof21")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+
+[node name="SeeCast" type="RayCast3D" parent="Head/Camera3D"]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, 0, 0, 1.6614405e-07, -709.76636, 0, 3.8009326, 3.1024872e-05, 0, 0, 0)
+collision_mask = 2
+debug_shape_custom_color = Color(0, 0, 1, 1)
+debug_shape_thickness = 1
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, -0.19999997)
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Head/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1.1, 0, -1, -4.8082526e-08, 0.4, -0.30000007, -0.34999996)
+radius = 0.051
+height = 0.5
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Head/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1.1, 0, 1, -4.8082526e-08, 0.4, -0.30000007, -0.5499999)
+radius = 0.1
+height = 0.224
+cone = true
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Head/CSGCombiner3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.40000004, -0.30000007, -0.6999999)
+light_color = Color(1, 0.8211709, 0.44935966, 1)
+light_energy = 16.0
+light_indirect_energy = 16.0
+light_volumetric_fog_energy = 16.0
+light_size = 0.948
+shadow_enabled = true
+shadow_bias = 0.339
+spot_range = 13.996
+spot_angle = 20.88
+
+[node name="UserInteface" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("2_w0d3i")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="UserInteface"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -32.0
+offset_right = 32.0
+grow_vertical = 0
+scale = Vector2(21.48, 1)
+texture_under = ExtResource("4_ewqvg")
+texture_progress = ExtResource("5_ddb6u")
+
+[node name="CenterContainer" type="CenterContainer" parent="UserInteface"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_26kap")
+dot_radius = 5.0
+
+[node name="Control" type="Control" parent="UserInteface"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="dialogue_manager" parent="UserInteface/Control" instance=ExtResource("6_ewqvg")]
+name_ = "KONTOL"
+avatar_ = ExtResource("7_ddb6u")
+avatar__ = SubResource("Resource_1b23d")
+
+[node name="dialogue" parent="UserInteface/Control/dialogue_manager" instance=ExtResource("8_fg0f3")]
